@@ -12,9 +12,9 @@ import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
  * Usage:
  *   pi --model deepseek-ai/deepseek-v4-flash "your prompt"
  *
- * The provider supports dynamic model discovery via GET /v1/models if you
- * prefer to fetch instead of hardcode. This extension uses a static list for
- * fast startup and offline availability.
+ * This extension uses a static list for fast startup and offline availability.
+ * The list is synced from the models available to the maintainer's ai&
+ * organization; availability and pricing can vary by organization.
  */
 
 async function loginAiand(callbacks: any) {
@@ -47,6 +47,8 @@ export default function (pi: ExtensionAPI) {
 			refreshToken: refreshAiand,
 			getApiKey,
 		},
+		// pi's model metadata has no billing-currency field. These cost values are
+		// USD-equivalents of the synced JPY rates at ¥160/USD; ai& bills in JPY.
 		models: [
 			{
 				id: "qwen/qwen3.6-27b",
@@ -55,7 +57,7 @@ export default function (pi: ExtensionAPI) {
 				input: ["text"],
 				contextWindow: 262_144,
 				maxTokens: 16_384,
-				cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+				cost: { input: 0.05, output: 0.51, cacheRead: 0.03, cacheWrite: 0 },
 			},
 			{
 				id: "deepseek-ai/deepseek-v4-flash",
@@ -64,7 +66,7 @@ export default function (pi: ExtensionAPI) {
 				input: ["text"],
 				contextWindow: 1_000_000,
 				maxTokens: 16_384,
-				cost: { input: 0.15, output: 0.25, cacheRead: 0, cacheWrite: 0 },
+				cost: { input: 0.025, output: 0.04, cacheRead: 0.01, cacheWrite: 0 },
 			},
 			{
 				id: "google/gemma-4-31b-it",
@@ -73,7 +75,7 @@ export default function (pi: ExtensionAPI) {
 				input: ["text", "image"],
 				contextWindow: 262_144,
 				maxTokens: 16_384,
-				cost: { input: 0.20, output: 0.50, cacheRead: 0, cacheWrite: 0 },
+				cost: { input: 0.03, output: 0.08, cacheRead: 0.008, cacheWrite: 0 },
 			},
 			{
 				id: "openai/gpt-oss-120b",
@@ -82,7 +84,7 @@ export default function (pi: ExtensionAPI) {
 				input: ["text"],
 				contextWindow: 131_072,
 				maxTokens: 16_384,
-				cost: { input: 0.15, output: 0.60, cacheRead: 0, cacheWrite: 0 },
+				cost: { input: 0.025, output: 0.095, cacheRead: 0.01, cacheWrite: 0 },
 			},
 			{
 				id: "deepseek-ai/deepseek-v4-pro",
@@ -91,7 +93,7 @@ export default function (pi: ExtensionAPI) {
 				input: ["text"],
 				contextWindow: 1_000_000,
 				maxTokens: 16_384,
-				cost: { input: 1.00, output: 2.50, cacheRead: 0, cacheWrite: 0 },
+				cost: { input: 0.16, output: 0.40, cacheRead: 0.03, cacheWrite: 0 },
 			},
 			{
 				id: "moonshotai/kimi-k2.7-code",
@@ -100,16 +102,16 @@ export default function (pi: ExtensionAPI) {
 				input: ["text", "image"],
 				contextWindow: 262_144,
 				maxTokens: 16_384,
-				cost: { input: 0.75, output: 3.50, cacheRead: 0, cacheWrite: 0 },
+				cost: { input: 0.125, output: 0.56, cacheRead: 0.03, cacheWrite: 0 },
 			},
 			{
-				id: "moonshotai/kimi-k2.6",
-				name: "Kimi K2.6",
+				id: "moonshotai/kimi-k3",
+				name: "Kimi K3",
 				reasoning: true,
 				input: ["text", "image"],
-				contextWindow: 262_144,
+				contextWindow: 1_048_576,
 				maxTokens: 16_384,
-				cost: { input: 0.85, output: 3.50, cacheRead: 0, cacheWrite: 0 },
+				cost: { input: 0.48, output: 2.00, cacheRead: 0.08, cacheWrite: 0 },
 			},
 			{
 				id: "zai-org/glm-5.2",
@@ -118,16 +120,7 @@ export default function (pi: ExtensionAPI) {
 				input: ["text"],
 				contextWindow: 1_000_000,
 				maxTokens: 16_384,
-				cost: { input: 1.00, output: 4.00, cacheRead: 0, cacheWrite: 0 },
-			},
-			{
-				id: "zai-org/glm-5.1",
-				name: "GLM 5.1",
-				reasoning: true,
-				input: ["text"],
-				contextWindow: 203_000,
-				maxTokens: 16_384,
-				cost: { input: 1.40, output: 4.40, cacheRead: 0, cacheWrite: 0 },
+				cost: { input: 0.16, output: 0.65, cacheRead: 0.04, cacheWrite: 0 },
 			},
 		],
 	});
