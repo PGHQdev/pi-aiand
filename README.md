@@ -46,16 +46,16 @@ $ pi --model qwen/qwen3.6-27b "add a --json flag to the CLI"
 
 | Model | Context | Vision | Input / 1M | Output / 1M |
 |-------|:-------:|:------:|:----------:|:-----------:|
-| `qwen/qwen3.6-27b` | 262K | — | ¥50 | ¥510 |
-| `deepseek-ai/deepseek-v4-flash` | **1M** | — | ¥25 | ¥40 |
-| `google/gemma-4-31b-it` | 262K | ✅ | ¥30 | ¥80 |
-| `openai/gpt-oss-120b` | 131K | — | ¥25 | ¥95 |
-| `deepseek-ai/deepseek-v4-pro` | **1M** | — | ¥160 | ¥400 |
-| `moonshotai/kimi-k2.7-code` | 262K | ✅ | ¥125 | ¥560 |
-| `moonshotai/kimi-k3` | **1M** | ✅ | ¥480 | ¥2,000 |
-| `zai-org/glm-5.2` | **1M** | — | ¥160 | ¥650 |
+| `qwen/qwen3.6-27b` | 262K | — | ¥50 (~$0.31) | ¥510 (~$3.19) |
+| `deepseek-ai/deepseek-v4-flash` | **1M** | — | ¥25 (~$0.16) | ¥40 (~$0.25) |
+| `google/gemma-4-31b-it` | 262K | ✅ | ¥30 (~$0.19) | ¥80 (~$0.50) |
+| `openai/gpt-oss-120b` | 131K | — | ¥25 (~$0.16) | ¥95 (~$0.59) |
+| `deepseek-ai/deepseek-v4-pro` | **1M** | — | ¥160 (~$1.00) | ¥400 (~$2.50) |
+| `moonshotai/kimi-k2.7-code` | 262K | ✅ | ¥125 (~$0.78) | ¥560 (~$3.50) |
+| `moonshotai/kimi-k3` | **1M** | ✅ | ¥480 (~$3.00) | ¥2,000 (~$12.50) |
+| `zai-org/glm-5.2` | **1M** | — | ¥160 (~$1.00) | ¥650 (~$4.06) |
 
-JPY per million tokens. Cached input is billed at a lower rate where available. Synced from an authenticated `GET /v1/models` response; the [ai& model catalog](https://docs.aiand.com/models/catalog/) is organization-scoped.
+JPY per million tokens, with approximate USD equivalents at ¥160/USD. Cached input is billed at a lower rate where available. Synced from an authenticated `GET /v1/models` response; the [ai& model catalog](https://docs.aiand.com/models/catalog/) is organization-scoped.
 
 ## Usage
 
