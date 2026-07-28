@@ -1,9 +1,14 @@
 {
   "name": "pi-aiand",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "ai& inference provider for pi coding agent",
   "type": "module",
-  "keywords": ["pi-package", "pi-extension", "aiand", "llm-provider"],
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "aiand",
+    "llm-provider"
+  ],
   "homepage": "https://aiand.com",
   "repository": {
     "type": "git",
@@ -11,7 +16,9 @@
   },
   "license": "MIT",
   "pi": {
-    "extensions": ["./index.ts"]
+    "extensions": [
+      "./index.ts"
+    ]
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*"
