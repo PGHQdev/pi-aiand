@@ -1,6 +1,6 @@
 {
   "name": "pi-aiand",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "ai& inference provider for pi coding agent",
   "type": "module",
   "keywords": [
