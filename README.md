@@ -18,7 +18,7 @@ One `pi install` and your agent gains 13 [ai&](https://aiand.com) models — inc
 
 ```bash
 pi install npm:pi-aiand           # 1. install
-export AIAND_API_KEY="sk-..."     # 2. add your key  → console.aiand.com
+pi auth login aiand                # 2. paste your key  → console.aiand.com
 pi --model zai-org/glm-5.3-flash "explain this repo"   # 3. start coding
 ```
 
@@ -41,7 +41,7 @@ $ pi --model zai-org/glm-5.3-flash "add a --json flag to the CLI"
 
 - **Registers `aiand` as a pi provider** — Qwen · DeepSeek · Kimi · GLM · Gemma · GPT-OSS · Muse Spark · Ergo show up in `/model` alongside your other providers.
 - **Zero config.** No provider block to hand-write, no base URL to look up. `pi install` and you're done.
-- **Handles auth for you** — env var, CLI flag, or `pi --login aiand`.
+- **Handles auth for you** — `pi auth login aiand`, CLI flag, or env var.
 - **Includes the current model set** — model availability is synced from ai& and may vary by organization.
 
 ## Models
@@ -75,10 +75,10 @@ cat src/utils.ts | pi --model openai/gpt-oss-120b "review for bugs"
 
 ## Authentication
 
-Set an environment variable and you're done:
+Log in once and you're done:
 
 ```bash
-export AIAND_API_KEY="sk-your-api-key-here"
+pi auth login aiand    # paste your key when prompted
 ```
 
 <details>
@@ -90,10 +90,10 @@ export AIAND_API_KEY="sk-your-api-key-here"
 pi --api-key sk-... --model deepseek-ai/deepseek-v4.1-flash-1214 "your prompt"
 ```
 
-**Interactive login**
+**Environment variable**
 
 ```bash
-pi --login aiand    # paste your key when prompted
+export AIAND_API_KEY="sk-your-api-key-here"
 ```
 
 **Manual `~/.pi/agent/auth.json`**

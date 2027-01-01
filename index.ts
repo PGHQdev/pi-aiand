@@ -6,7 +6,7 @@ import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
  * Registers ai& (https://aiand.com) as an OpenAI-compatible inference provider.
  *
  * Authentication:
- *   Run `pi --login aiand` and enter your API key when prompted.
+ *   Run `pi auth login aiand` and enter your API key when prompted.
  *   Or pass `--api-key sk-...` on the CLI.
  *
  * Usage:
