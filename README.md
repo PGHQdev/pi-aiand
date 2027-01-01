@@ -5,6 +5,8 @@
 ### The provider extension that adds open-weight models to [pi](https://pi.dev)
 
 [![npm version](https://img.shields.io/npm/v/pi-aiand.svg)](https://www.npmjs.com/package/pi-aiand)
+[![npm total downloads](https://img.shields.io/npm/dt/pi-aiand)](https://www.npmjs.com/package/pi-aiand)
+[![GitHub stars](https://img.shields.io/github/stars/PGHQdev/pi-aiand)](https://github.com/PGHQdev/pi-aiand/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![pi package](https://img.shields.io/badge/pi-package-6C5CE7)](https://pi.dev/packages)
 
